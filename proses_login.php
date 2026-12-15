@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once __DIR__ . "/koneksi.php";
+require_once "koneksi.php";
 
 $username = mysqli_real_escape_string($koneksi, $_POST['username']);
 $password = mysqli_real_escape_string($koneksi, $_POST['password']);
