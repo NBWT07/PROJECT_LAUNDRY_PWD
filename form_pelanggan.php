@@ -20,6 +20,9 @@ $status = isset($_GET['status']) ? $_GET['status']: '';
 
     <form action="proses_pelanggan.php" method="POST">
 
+        <label for="id_pelanggan">id_pelanggan:</label>
+            <input type="text" name="id_pelanggan" id="id_pelanggan">
+
         <label for="nama_pelanggan">Nama Pelanggan:</label>
             <input type="text" name="nama_pelanggan" id="nama_pelanggan">
         
