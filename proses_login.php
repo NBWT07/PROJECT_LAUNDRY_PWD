@@ -2,6 +2,8 @@
 session_start();
 require "koneksi.php";
 
+global $koneksi;
+
 $username = mysqli_real_escape_string($koneksi, $_POST['username']);
 $password = mysqli_real_escape_string($koneksi, $_POST['password']);
 
