@@ -34,5 +34,6 @@ $status = isset($_GET['status']) ? $_GET['status']: '';
 
             <button type="submit">Simpan Data</button>
     </form>
+    <script src="js/script.js"></script>
 </body>
 </html>
