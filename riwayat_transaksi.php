@@ -51,9 +51,7 @@ if (!$hasil) {
 
         <tr>
             <td><?php echo $no++; ?></td>
-            <td>
-                <?php echo htmlspecialchars($baris['id_transaksi']); ?>
-            </td>
+            <td><?php echo htmlspecialchars($baris['id_transaksi']); ?></td>
             <td>
                 <?php echo htmlspecialchars($baris['tanggal']); ?>
             </td>
