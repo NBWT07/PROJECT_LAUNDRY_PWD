@@ -1,0 +1,96 @@
+* { box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef5fb;
+    margin: 0;
+    color: #1f2d3d;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+    background-color: #1565c0;
+    padding: 12px 24px;
+}
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-right: 18px;
+}
+.navbar a:hover { text-decoration: underline; }
+
+/* ===== Layout ===== */
+.container {
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.card {
+    background-color: white;
+    border: 1px solid #cfdceb;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+h2 { margin-top: 0; color: #1565c0; }
+
+/* ===== Form ===== */
+label { display: block; margin: 12px 0 4px; font-weight: bold; }
+input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #aab8c8;
+    border-radius: 5px;
+}
+
+/* ===== Tombol (dipakai semua halaman) ===== */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #1565c0;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 14px;
+}
+.btn:hover { background-color: #0d47a1; }
+.btn-hapus { background-color: #c62828; }
+.btn-hapus:hover { background-color: #8e0000; }
+.btn-kecil { margin-top: 0; padding: 5px 10px; font-size: 13px; }
+
+/* ===== Tabel ===== */
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #cfdceb; padding: 8px; text-align: left; }
+th { background-color: #1565c0; color: white; }
+
+/* ===== Pesan ===== */
+.pesan-error {
+    background-color: #fdecea;
+    color: #b71c1c;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+.pesan-sukses {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+/* ===== Login ===== */
+.login-box { max-width: 380px; margin: 80px auto; }
+
+/* ===== Dashboard ===== */
+.grid { display: flex; flex-wrap: wrap; gap: 16px; }
+.stat { flex: 1; min-width: 150px; text-align: center; }
+.stat .angka { font-size: 32px; font-weight: bold; color: #1565c0; }
+
+/* ===== Profil ===== */
+.profil-grid { display: flex; gap: 16px; flex-wrap: wrap; }
+.profil-grid .card { flex: 1; min-width: 280px; }
