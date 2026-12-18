@@ -71,3 +71,31 @@ if (empty($error_message)) {
 }
 ?>
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Penyimpanan Data</title>
+   
+</head>
+<body>
+    <?php if (!empty($error_message)) { ?>
+        <h1>Data Tidak Valid</h1>
+        <p class="gagal">Data belum dapat disimpan ke database. Perbaiki kesalahan berikut:</p>
+            <ul>
+                <?php foreach ($error_message as $pesan) { ?>
+                    <li><?php echo htmlspecialchars($pesan); ?></li>
+                <?php } ?>
+            </ul>
+
+    <?php } else { ?>
+        <h1>Data Gagal Disimpan</h1>
+        <p class="gagal">Terjadi kesalahan saat menyimpan data ke database.</p>
+        <p>Pesan dari MySQL: <?php echo htmlspecialchars($pesan_db); ?></p>
+
+        <?php } ?>
+        
+    <p><a href="form_pelanggan.php">Kembali ke Form Pendaftaran Anggota dan Perbaiki Data</a></p>
+</body>
+</html>
