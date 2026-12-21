@@ -1,9 +1,17 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Jika sudah login, langsung ke dashboard
 if (isset($_SESSION['id_user'])) {
     header("Location: dashboard.php");
     exit;
 }
+
+// Pesan error dari proses_login.php (tampil sekali saja)
+$error = $_SESSION['login_error'] ?? '';
+$_SESSION['login_error'] = '';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -17,18 +25,20 @@ if (isset($_SESSION['id_user'])) {
     <div class="card login-box">
         <h2>Login Laundry</h2>
 
-        <?php if (isset($_GET['pesan'])) { ?>
-            <div class="pesan-error">Username atau password salah!</div>
+        <?php if ($error !== '') { ?>
+            <div class="pesan-error"><?php echo htmlspecialchars($error); ?></div>
         <?php } ?>
 
-        <form action="proses_login.php" method="POST" onsubmit="return validasiLogin()">
+        <form action="proses_login.php" method="post">
             <label for="username">Username</label>
-            <input type="text" id="username" name="username">
+            <input type="text" name="username" id="username" maxlength="50" autofocus>
 
             <label for="password">Password</label>
-            <input type="password" id="password" name="password">
+            <input type="password" name="password" id="password" maxlength="100">
 
-            <button type="submit" class="btn">Masuk</button>
+            <p id="pesan_login" class="teks-error"></p>
+
+            <button type="submit" id="tombol_login" class="btn">Masuk</button>
         </form>
     </div>
 
