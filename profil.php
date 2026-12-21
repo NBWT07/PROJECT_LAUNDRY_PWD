@@ -1,11 +1,23 @@
 <?php
-require "cek_login.php";
-require "koneksi.php";
+require_once __DIR__ . "/cek_login.php";
+require_once __DIR__ . "/koneksi.php";
 
 $id_user = $_SESSION['id_user'];
 
-$query = mysqli_query($koneksi, "SELECT nama_lengkap, username FROM user WHERE id_user='$id_user'");
-$data = mysqli_fetch_assoc($query);
+// Pesan dari proses_profil.php (tampil sekali saja)
+$pesan_sukses = $_SESSION['profil_sukses'] ?? '';
+$pesan_error = $_SESSION['profil_error'] ?? '';
+$_SESSION['profil_sukses'] = '';
+$_SESSION['profil_error'] = '';
+
+// Ambil data petugas yang sedang login
+$query = "SELECT nama_lengkap, username FROM user WHERE id_user = ?";
+$stmt = mysqli_prepare($koneksi, $query);
+mysqli_stmt_bind_param($stmt, "i", $id_user);
+mysqli_stmt_execute($stmt);
+$hasil = mysqli_stmt_get_result($stmt);
+$data = mysqli_fetch_assoc($hasil);
+mysqli_stmt_close($stmt);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -24,51 +36,46 @@ $data = mysqli_fetch_assoc($query);
         <a href="status_pengerjaan.php">Status</a>
         <a href="riwayat_transaksi.php">Riwayat</a>
         <a href="profil.php">Profil</a>
-        <a href="logout.php">Logout (<?php echo $_SESSION['nama_lengkap']; ?>)</a>
+        <a href="logout.php">Logout (<?php echo htmlspecialchars($_SESSION['nama_lengkap']); ?>)</a>
     </div>
 
     <div class="container">
-        <?php if (isset($_GET['pesan'])) { ?>
-            <?php if ($_GET['pesan'] == "profil_sukses") { ?>
-                <div class="pesan-sukses">Data profil berhasil diperbarui.</div>
-            <?php } elseif ($_GET['pesan'] == "password_sukses") { ?>
-                <div class="pesan-sukses">Password berhasil diubah.</div>
-            <?php } elseif ($_GET['pesan'] == "username_terpakai") { ?>
-                <div class="pesan-error">Username sudah dipakai akun lain.</div>
-            <?php } elseif ($_GET['pesan'] == "password_lama_salah") { ?>
-                <div class="pesan-error">Password lama salah!</div>
-            <?php } elseif ($_GET['pesan'] == "password_tidak_sama") { ?>
-                <div class="pesan-error">Konfirmasi password baru tidak sesuai!</div>
-            <?php } ?>
+        <?php if ($pesan_sukses !== '') { ?>
+            <div class="pesan-sukses"><?php echo htmlspecialchars($pesan_sukses); ?></div>
+        <?php } ?>
+        <?php if ($pesan_error !== '') { ?>
+            <div class="pesan-error"><?php echo htmlspecialchars($pesan_error); ?></div>
         <?php } ?>
 
-        <div class="profil-grid">
-            <div class="card">
+        <div>
+            <div class="card setengah">
                 <h2>Ubah Data Profil</h2>
-                <form action="proses_profil.php" method="POST" onsubmit="return validasiProfil()">
+                <form action="proses_profil.php" method="post">
                     <label for="nama_lengkap">Nama Lengkap</label>
-                    <input type="text" id="nama_lengkap" name="nama_lengkap" value="<?php echo $data['nama_lengkap']; ?>">
+                    <input type="text" id="nama_lengkap" name="nama_lengkap" maxlength="100" value="<?php echo htmlspecialchars($data['nama_lengkap']); ?>">
 
                     <label for="username">Username</label>
-                    <input type="text" id="username" name="username" value="<?php echo $data['username']; ?>">
+                    <input type="text" id="username" name="username" maxlength="50" value="<?php echo htmlspecialchars($data['username']); ?>">
 
-                    <button type="submit" name="simpan_profil" class="btn">Simpan Profil</button>
+                    <p id="pesan_profil" class="teks-error"></p>
+                    <button type="submit" name="simpan_profil" id="tombol_simpan_profil" class="btn">Simpan Profil</button>
                 </form>
             </div>
 
-            <div class="card">
+            <div class="card setengah">
                 <h2>Ubah Password</h2>
-                <form action="proses_profil.php" method="POST" onsubmit="return validasiPassword()">
+                <form action="proses_profil.php" method="post">
                     <label for="password_lama">Password Lama</label>
-                    <input type="password" id="password_lama" name="password_lama">
+                    <input type="password" id="password_lama" name="password_lama" maxlength="100">
 
                     <label for="password_baru">Password Baru</label>
-                    <input type="password" id="password_baru" name="password_baru">
+                    <input type="password" id="password_baru" name="password_baru" maxlength="100">
 
                     <label for="konfirmasi_password">Konfirmasi Password Baru</label>
-                    <input type="password" id="konfirmasi_password" name="konfirmasi_password">
+                    <input type="password" id="konfirmasi_password" name="konfirmasi_password" maxlength="100">
 
-                    <button type="submit" name="ubah_password" class="btn">Perbarui Password</button>
+                    <p id="pesan_password" class="teks-error"></p>
+                    <button type="submit" name="ubah_password" id="tombol_ubah_password" class="btn">Perbarui Password</button>
                 </form>
             </div>
         </div>
