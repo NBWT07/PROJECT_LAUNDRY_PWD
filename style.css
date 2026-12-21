@@ -1,96 +1,167 @@
-* { box-sizing: border-box; }
+/* ===== STYLE.CSS - Sistem Informasi Laundry ===== */
+
+/* ===== BAGIAN NAUFAL: dasar, navbar, kartu, form, tombol, tabel, pesan ===== */
+
+/* Semua elemen memakai font yang sama */
+* {
+    font-family: Arial, sans-serif;
+}
 
 body {
-    font-family: Arial, sans-serif;
     background-color: #eef5fb;
-    margin: 0;
     color: #1f2d3d;
+    font-size: 15px;
+    margin: 0;
 }
 
-/* ===== Navbar ===== */
-.navbar {
-    background-color: #1565c0;
-    padding: 12px 24px;
+/* Judul */
+h2 {
+    color: #1565c0;
+    font-size: 24px;
+    margin-top: 0;
 }
-.navbar a {
+
+h3 {
+    color: #1565c0;
+    font-size: 18px;
+}
+
+/* Link: dipakai di navbar dan pada tombol berbentuk link */
+a {
     color: white;
     text-decoration: none;
-    margin-right: 18px;
+    margin-right: 15px;
 }
-.navbar a:hover { text-decoration: underline; }
 
-/* ===== Layout ===== */
+/* Navbar */
+.navbar {
+    background-color: #1565c0;
+    padding: 14px 24px;
+}
+
+/* Pembungkus isi halaman */
 .container {
+    width: 90%;
     max-width: 960px;
     margin: 24px auto;
-    padding: 0 16px;
 }
 
+/* Kartu putih */
 .card {
-    background-color: white;
+    background-color: #ffffff;
     border: 1px solid #cfdceb;
     border-radius: 8px;
     padding: 20px;
     margin-bottom: 20px;
 }
 
-h2 { margin-top: 0; color: #1565c0; }
+/* Kartu dengan lebar terbatas (halaman profil) */
+.sempit {
+    max-width: 520px;
+}
 
-/* ===== Form ===== */
-label { display: block; margin: 12px 0 4px; font-weight: bold; }
+/* Kotak login */
+.login-box {
+    width: 380px;
+    max-width: 90%;
+    margin: 80px auto;
+}
+
+/* Form */
+label {
+    color: #1565c0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
 input, select, textarea {
-    width: 100%;
+    width: 90%;
     padding: 8px;
+    margin-top: 6px;
+    margin-bottom: 12px;
     border: 1px solid #aab8c8;
     border-radius: 5px;
+    font-size: 14px;
+    background-color: #ffffff;
 }
 
-/* ===== Tombol (dipakai semua halaman) ===== */
+/* Tombol (dipakai pada <button> dan <a>) */
 .btn {
-    display: inline-block;
-    padding: 8px 16px;
     background-color: #1565c0;
     color: white;
-    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 16px;
+    border: 1px solid #1565c0;
     border-radius: 5px;
-    text-decoration: none;
-    cursor: pointer;
-    margin-top: 14px;
+    margin-top: 10px;
 }
-.btn:hover { background-color: #0d47a1; }
-.btn-hapus { background-color: #c62828; }
-.btn-hapus:hover { background-color: #8e0000; }
-.btn-kecil { margin-top: 0; padding: 5px 10px; font-size: 13px; }
 
-/* ===== Tabel ===== */
-table { width: 100%; border-collapse: collapse; }
-th, td { border: 1px solid #cfdceb; padding: 8px; text-align: left; }
-th { background-color: #1565c0; color: white; }
+.btn-hapus {
+    background-color: #c62828;
+    border: 1px solid #c62828;
+}
 
-/* ===== Pesan ===== */
+.btn-kecil {
+    font-size: 13px;
+    padding: 5px 10px;
+    margin-top: 0;
+}
+
+/* Tabel */
+table {
+    width: 100%;
+    margin-top: 10px;
+    background-color: #ffffff;
+    border: 1px solid #cfdceb;
+}
+
+th {
+    background-color: #1565c0;
+    color: white;
+    text-align: left;
+    font-size: 14px;
+    padding: 10px;
+    border: 1px solid #cfdceb;
+}
+
+td {
+    font-size: 14px;
+    padding: 8px;
+    border: 1px solid #cfdceb;
+}
+
+/* Pesan */
 .pesan-error {
     background-color: #fdecea;
     color: #b71c1c;
     padding: 10px;
+    border: 1px solid #f5c2c0;
     border-radius: 5px;
     margin-bottom: 10px;
 }
+
 .pesan-sukses {
     background-color: #e8f5e9;
     color: #1b5e20;
     padding: 10px;
+    border: 1px solid #b7dfb9;
     border-radius: 5px;
     margin-bottom: 10px;
 }
 
-/* ===== Login ===== */
-.login-box { max-width: 380px; margin: 80px auto; }
+.teks-error {
+    color: #b71c1c;
+    font-size: 14px;
+}
 
-/* ===== Dashboard ===== */
-.grid { display: flex; flex-wrap: wrap; gap: 16px; }
-.stat { flex: 1; min-width: 150px; text-align: center; }
-.stat .angka { font-size: 32px; font-weight: bold; color: #1565c0; }
+.baris-filter {
+    margin-bottom: 14px;
+}
 
-/* ===== Profil ===== */
-.profil-grid { display: flex; gap: 16px; flex-wrap: wrap; }
-.profil-grid .card { flex: 1; min-width: 280px; }
+.total-box {
+    text-align: right;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 12px;
+}

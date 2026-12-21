@@ -58,26 +58,35 @@ while ($baris = mysqli_fetch_assoc($hasil_transaksi)) {
         </div>
 
         <div>
-            <div class="card stat">
-                <div class="angka"><?php echo $jumlah_pelanggan; ?></div>
-                <div>Pelanggan</div>
-            </div>
-            <div class="card stat">
-                <div class="angka"><?php echo $jumlah_layanan; ?></div>
-                <div>Layanan</div>
-            </div>
-            <div class="card stat">
-                <div class="angka"><?php echo $jumlah_transaksi; ?></div>
-                <div>Total Transaksi</div>
-            </div>
-            <div class="card stat">
-                <div class="angka"><?php echo $jumlah_proses; ?></div>
-                <div>Dalam Proses</div>
-            </div>
-            <div class="card stat">
-                <div class="angka"><?php echo $jumlah_selesai; ?></div>
-                <div>Siap Diambil</div>
-            </div>
+                    <div class="card">
+            <h2>Ringkasan Data</h2>
+            <table>
+                <tr>
+                    <th>Data</th>
+                    <th>Jumlah</th>
+                </tr>
+                <tr>
+                    <td>Pelanggan</td>
+                    <td><?php echo $jumlah_pelanggan; ?></td>
+                </tr>
+                <tr>
+                    <td>Layanan</td>
+                    <td><?php echo $jumlah_layanan; ?></td>
+                </tr>
+                <tr>
+                    <td>Total Transaksi</td>
+                    <td><?php echo $jumlah_transaksi; ?></td>
+                </tr>
+                <tr>
+                    <td>Dalam Proses</td>
+                    <td><?php echo $jumlah_proses; ?></td>
+                </tr>
+                <tr>
+                    <td>Siap Diambil</td>
+                    <td><?php echo $jumlah_selesai; ?></td>
+                </tr>
+            </table>
+        </div>
         </div>
 
         <div class="card">
