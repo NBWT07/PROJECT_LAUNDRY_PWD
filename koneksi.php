@@ -1,13 +1,19 @@
 <?php
 $host = "localhost";
-$user = "root";
-$pass = "";
-$db   = "db_laundry_management";
+$username = "root";
+$password = "";
+$database = "db_laundry_management";
 
-$koneksi = mysqli_connect($host, $user, $pass, $db);
+$koneksi = mysqli_connect(
+    $host,
+    $username,
+    $password,
+    $database
+);
 
 if (!$koneksi) {
-    die("Koneksi gagal: " . mysqli_connect_error());
+    die("Koneksi database gagal: " .
+        htmlspecialchars(mysqli_connect_error()));
 }
 
 mysqli_set_charset($koneksi, "utf8mb4");
