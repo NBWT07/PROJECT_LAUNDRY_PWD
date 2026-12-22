@@ -69,7 +69,7 @@ if (!$hasil) {
             </td>
             <td>
                 <a href="detail_transaksi.php?id=<?php echo $baris['id_transaksi']; ?>">
-                    Detail
+                    Detail Transaksi
                 </a>
             </td>
         </tr>
