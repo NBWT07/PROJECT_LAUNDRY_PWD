@@ -96,7 +96,6 @@ $hasil_detail = mysqli_stmt_get_result($stmt);
 
     <h3>Rincian Layanan</h3>
     <table border="1" cellpadding="8" cellspacing="0">
-
         <tr>
             <th>No</th>
             <th>Nama Layanan</th>
@@ -107,7 +106,7 @@ $hasil_detail = mysqli_stmt_get_result($stmt);
 
         <?php
         $no = 1;
-
+        
         while ($detail = mysqli_fetch_assoc($hasil_detail)) {
         ?>
 
