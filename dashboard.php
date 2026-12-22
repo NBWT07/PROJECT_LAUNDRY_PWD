@@ -1,22 +1,35 @@
 <?php
-require "cek_login.php";
-require "koneksi.php";
+require_once __DIR__ . "/cek_login.php";
+require_once __DIR__ . "/koneksi.php";
 
-$q_pelanggan = mysqli_query($koneksi, "SELECT * FROM pelanggan");
-$jumlah_pelanggan = mysqli_num_rows($q_pelanggan);
+// Hitung pelanggan
+$jumlah_pelanggan = 0;
+$hasil_pelanggan = mysqli_query($koneksi, "SELECT id_pelanggan FROM pelanggan");
+while ($baris = mysqli_fetch_assoc($hasil_pelanggan)) {
+    $jumlah_pelanggan++;
+}
 
-$q_layanan = mysqli_query($koneksi, "SELECT * FROM layanan");
-$jumlah_layanan = mysqli_num_rows($q_layanan);
+// Hitung layanan
+$jumlah_layanan = 0;
+$hasil_layanan = mysqli_query($koneksi, "SELECT id_layanan FROM layanan");
+while ($baris = mysqli_fetch_assoc($hasil_layanan)) {
+    $jumlah_layanan++;
+}
 
-$q_transaksi = mysqli_query($koneksi, "SELECT * FROM transaksi");
-$jumlah_transaksi = mysqli_num_rows($q_transaksi);
+// Hitung transaksi berdasarkan status
+$jumlah_transaksi = 0;
+$jumlah_proses = 0;
+$jumlah_selesai = 0;
+$hasil_transaksi = mysqli_query($koneksi, "SELECT status_pengerjaan FROM transaksi");
+while ($baris = mysqli_fetch_assoc($hasil_transaksi)) {
+    $jumlah_transaksi++;
 
-$q_proses = mysqli_query($koneksi, "SELECT * FROM transaksi
-    WHERE status_pengerjaan='Diterima' OR status_pengerjaan='Dicuci' OR status_pengerjaan='Disetrika'");
-$jumlah_proses = mysqli_num_rows($q_proses);
-
-$q_selesai = mysqli_query($koneksi, "SELECT * FROM transaksi WHERE status_pengerjaan='Selesai'");
-$jumlah_selesai = mysqli_num_rows($q_selesai);
+    if ($baris['status_pengerjaan'] === 'Selesai') {
+        $jumlah_selesai++;
+    } elseif ($baris['status_pengerjaan'] !== 'Diambil') {
+        $jumlah_proses++;
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -35,36 +48,45 @@ $jumlah_selesai = mysqli_num_rows($q_selesai);
         <a href="status_pengerjaan.php">Status</a>
         <a href="riwayat_transaksi.php">Riwayat</a>
         <a href="profil.php">Profil</a>
-        <a href="logout.php">Logout (<?php echo $_SESSION['nama_lengkap']; ?>)</a>
+        <a href="logout.php">Logout (<?php echo htmlspecialchars($_SESSION['nama_lengkap']); ?>)</a>
     </div>
 
     <div class="container">
         <div class="card">
             <h2>Dashboard</h2>
-            <p>Selamat datang, <b><?php echo $_SESSION['nama_lengkap']; ?></b>. Berikut ringkasan data laundry.</p>
+            <p>Selamat datang, <b><?php echo htmlspecialchars($_SESSION['nama_lengkap']); ?></b>. Berikut ringkasan data laundry.</p>
         </div>
 
         <div>
-            <div class="card stat">
-                <div class="angka"><?php echo $jumlah_pelanggan; ?></div>
-                <div>Pelanggan</div>
-            </div>
-            <div class="card stat">
-                <div class="angka"><?php echo $jumlah_layanan; ?></div>
-                <div>Layanan</div>
-            </div>
-            <div class="card stat">
-                <div class="angka"><?php echo $jumlah_transaksi; ?></div>
-                <div>Total Transaksi</div>
-            </div>
-            <div class="card stat">
-                <div class="angka"><?php echo $jumlah_proses; ?></div>
-                <div>Dalam Proses</div>
-            </div>
-            <div class="card stat">
-                <div class="angka"><?php echo $jumlah_selesai; ?></div>
-                <div>Siap Diambil</div>
-            </div>
+                    <div class="card">
+            <h2>Ringkasan Data</h2>
+            <table>
+                <tr>
+                    <th>Data</th>
+                    <th>Jumlah</th>
+                </tr>
+                <tr>
+                    <td>Pelanggan</td>
+                    <td><?php echo $jumlah_pelanggan; ?></td>
+                </tr>
+                <tr>
+                    <td>Layanan</td>
+                    <td><?php echo $jumlah_layanan; ?></td>
+                </tr>
+                <tr>
+                    <td>Total Transaksi</td>
+                    <td><?php echo $jumlah_transaksi; ?></td>
+                </tr>
+                <tr>
+                    <td>Dalam Proses</td>
+                    <td><?php echo $jumlah_proses; ?></td>
+                </tr>
+                <tr>
+                    <td>Siap Diambil</td>
+                    <td><?php echo $jumlah_selesai; ?></td>
+                </tr>
+            </table>
+        </div>
         </div>
 
         <div class="card">

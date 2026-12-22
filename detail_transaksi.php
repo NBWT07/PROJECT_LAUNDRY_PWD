@@ -66,9 +66,7 @@ $hasil_detail = mysqli_stmt_get_result($stmt);
 <body>
 
     <h2>Detail Transaksi Laundry</h2>
-
-    <h3>Informasi Transaksi</h3>
-
+    <h3>Detail Informasi Transaksi</h3>
     <table border="1" cellpadding="8">
 
         <tr>

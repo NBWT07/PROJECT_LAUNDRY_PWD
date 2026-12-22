@@ -1,43 +1,57 @@
-// ===== BAGIAN NAUFAL: LOGIN =====
-function validasiLogin() {
-    var username = document.getElementById("username").value;
-    var password = document.getElementById("password").value;
+// ===== BAGIAN NAUFAL: VALIDASI LOGIN =====
+const tombolLogin = document.getElementById("tombol_login");
 
-    if (username == "" || password == "") {
-        alert("Username dan password wajib diisi!");
-        return false;
-    }
-    return true;
+if (tombolLogin) {
+    tombolLogin.addEventListener("click", function (event) {
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+        const pesan = document.getElementById("pesan_login");
+
+        if (username === "" || password === "") {
+            pesan.textContent = "Username dan password wajib diisi!";
+            event.preventDefault();
+        } else {
+            pesan.textContent = "";
+        }
+    });
 }
 
-// ===== BAGIAN NAUFAL: PROFIL =====
-function validasiProfil() {
-    var nama = document.getElementById("nama_lengkap").value;
-    var username = document.getElementById("username").value;
+// ===== BAGIAN NAUFAL: VALIDASI PROFIL =====
+const tombolSimpanProfil = document.getElementById("tombol_simpan_profil");
 
-    if (nama == "" || username == "") {
-        alert("Nama lengkap dan username wajib diisi!");
-        return false;
-    }
-    return true;
+if (tombolSimpanProfil) {
+    tombolSimpanProfil.addEventListener("click", function (event) {
+        const nama = document.getElementById("nama_lengkap").value;
+        const username = document.getElementById("username").value;
+        const pesan = document.getElementById("pesan_profil");
+
+        if (nama === "" || username === "") {
+            pesan.textContent = "Nama lengkap dan username wajib diisi!";
+            event.preventDefault();
+        } else {
+            pesan.textContent = "";
+        }
+    });
 }
 
-function validasiPassword() {
-    var lama = document.getElementById("password_lama").value;
-    var baru = document.getElementById("password_baru").value;
-    var konfirmasi = document.getElementById("konfirmasi_password").value;
+// ===== BAGIAN NAUFAL: VALIDASI UBAH PASSWORD =====
+const tombolUbahPassword = document.getElementById("tombol_ubah_password");
 
-    if (lama == "" || baru == "" || konfirmasi == "") {
-        alert("Semua kolom password wajib diisi!");
-        return false;
-    }
-    if (baru.length < 4) {
-        alert("Password baru minimal 4 karakter!");
-        return false;
-    }
-    if (baru != konfirmasi) {
-        alert("Konfirmasi password baru tidak sesuai!");
-        return false;
-    }
-    return true;
+if (tombolUbahPassword) {
+    tombolUbahPassword.addEventListener("click", function (event) {
+        const lama = document.getElementById("password_lama").value;
+        const baru = document.getElementById("password_baru").value;
+        const konfirmasi = document.getElementById("konfirmasi_password").value;
+        const pesan = document.getElementById("pesan_password");
+
+        if (lama === "" || baru === "" || konfirmasi === "") {
+            pesan.textContent = "Semua kolom password wajib diisi!";
+            event.preventDefault();
+        } else if (baru !== konfirmasi) {
+            pesan.textContent = "Konfirmasi password baru tidak sesuai!";
+            event.preventDefault();
+        } else {
+            pesan.textContent = "";
+        }
+    });
 }
