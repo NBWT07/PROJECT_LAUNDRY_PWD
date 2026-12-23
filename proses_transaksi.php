@@ -7,7 +7,7 @@ if (isset($_POST['simpan'])) {
 
     $tanggal = $_POST['tanggal'];
     $id_pelanggan = $_POST['id_pelanggan'];
-    $id_user = $_SESSION['user_id'];
+    $id_user = $_SESSION['id_user'];
 
     $layanan = $_POST['layanan'];
     $jumlah = $_POST['jumlah'];
