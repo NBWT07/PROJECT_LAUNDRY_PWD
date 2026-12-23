@@ -64,38 +64,49 @@ $hasil_detail = mysqli_stmt_get_result($stmt);
     <title>Detail Transaksi Laundry</title>
 </head>
 <body>
+
     <h2>Detail Transaksi Laundry</h2>
-    <h3>Detail Informasi Transaksi</h3>
+
+    <h3>Informasi Transaksi</h3>
+
     <table border="1" cellpadding="8">
 
         <tr>
             <th>ID Transaksi</th>
             <td><?php echo htmlspecialchars($data['id_transaksi']); ?></td>
         </tr>
+
         <tr>
             <th>Tanggal</th>
             <td><?php echo htmlspecialchars($data['tanggal']); ?></td>
         </tr>
+
         <tr>
             <th>Nama Pelanggan</th>
             <td><?php echo htmlspecialchars($data['nama_pelanggan']); ?></td>
         </tr>
+
         <tr>
             <th>Nomor HP</th>
             <td><?php echo htmlspecialchars($data['no_hp']); ?></td>
         </tr>
+
         <tr>
             <th>Alamat</th>
             <td><?php echo htmlspecialchars($data['alamat']); ?></td>
         </tr>
+
         <tr>
             <th>Petugas</th>
             <td><?php echo htmlspecialchars($data['nama_lengkap']); ?></td>
         </tr>
+
     </table>
 
     <h3>Rincian Layanan</h3>
+
     <table border="1" cellpadding="8" cellspacing="0">
+
         <tr>
             <th>No</th>
             <th>Nama Layanan</th>
@@ -106,21 +117,25 @@ $hasil_detail = mysqli_stmt_get_result($stmt);
 
         <?php
         $no = 1;
-        
+
         while ($detail = mysqli_fetch_assoc($hasil_detail)) {
         ?>
 
         <tr>
             <td><?php echo $no++; ?></td>
+
             <td>
                 <?php echo htmlspecialchars($detail['nama_layanan']); ?>
             </td>
+
             <td>
                 Rp<?php echo number_format($detail['harga'], 0, ',', '.'); ?>
             </td>
+
             <td>
                 <?php echo htmlspecialchars($detail['jumlah']); ?>
             </td>
+
             <td>
                 Rp<?php echo number_format($detail['subtotal'], 0, ',', '.'); ?>
             </td>
@@ -136,11 +151,13 @@ $hasil_detail = mysqli_stmt_get_result($stmt);
         </tr>
 
     </table>
+
     <br>
+
     <a href="riwayat_transaksi.php">Kembali ke Riwayat</a>
+
 </body>
 </html>
-
 <?php
 mysqli_stmt_close($stmt);
 ?>
