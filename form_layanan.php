@@ -1,7 +1,27 @@
 <?php
+require "cek_login.php";
+require "koneksi.php";
 
-$status = isset($_GET['status']) ? $_GET['status']: '';
-?>
+$id = "";
+$nama = "";
+$harga = "";
+$satuan = "kg";
+$judul = "Tambah Layanan";
+
+if (isset($_GET['id'])) {
+    $id = mysqli_real_escape_string($koneksi, $_GET['id']);
+    $query = mysqli_query($koneksi, "SELECT * FROM layanan WHERE id_layanan='$id'");
+    $data = mysqli_fetch_assoc($query);
+
+    if ($data) {
+        $nama = $data['nama_layanan'];
+        $harga = $data['harga'];
+        $satuan = $data['satuan'];
+        $judul = "Ubah Layanan";
+    } else {
+        $id = "";
+    }
+}
 <!DOCTYPE html>
 <html lang="id">
 <head>
