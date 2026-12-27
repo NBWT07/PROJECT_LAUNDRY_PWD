@@ -114,7 +114,7 @@ CREATE TABLE `user` (
   `id_user` int NOT NULL,
   `nama_lengkap` varchar(100) NOT NULL,
   `username` varchar(50) NOT NULL,
-  `password` varchar(50) NOT NULL
+  `password` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
@@ -122,7 +122,7 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`id_user`, `nama_lengkap`, `username`, `password`) VALUES
-(1, 'Naufal Basyirul Wafir Thoriq', 'admin', 'admin123');
+(1, 'Naufal Basyirul Wafir Thoriq', 'admin', 'a$2y$12$1iFhz62ncqLysGlpcrp1i.dY/Ce8YNmSRMq.4sbv3iMPcdyBoFKkOin123');
 
 --
 -- Indexes for dumped tables
