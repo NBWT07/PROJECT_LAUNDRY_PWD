@@ -22,6 +22,9 @@ if (isset($_GET['id'])) {
         $id = "";
     }
 }
+
+$halaman = "layanan";
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
