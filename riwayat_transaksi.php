@@ -11,7 +11,7 @@ $sql = "SELECT
         INNER JOIN pelanggan
             ON transaksi.id_pelanggan = pelanggan.id_pelanggan
         INNER JOIN user
-            ON transaksi.id_user = user.id
+            ON transaksi.id_user = user.id_user
         ORDER BY transaksi.id_transaksi DESC";
 
 $hasil = mysqli_query($koneksi, $sql);
