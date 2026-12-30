@@ -122,7 +122,7 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`id_user`, `nama_lengkap`, `username`, `password`) VALUES
-(1, 'Naufal Basyirul Wafir Thoriq', 'admin', 'a$2y$12$1iFhz62ncqLysGlpcrp1i.dY/Ce8YNmSRMq.4sbv3iMPcdyBoFKkOin123');
+(1, 'Naufal Basyirul Wafir Thoriq', 'admin', '$2y$12$1iFhz62ncqLysGlpcrp1i.dY/Ce8YNmSRMq.4sbv3iMPcdyBoFKkO');
 
 --
 -- Indexes for dumped tables
