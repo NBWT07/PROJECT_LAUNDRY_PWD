@@ -1,0 +1,156 @@
+/* ===== STYLE.CSS - Sistem Informasi Laundry ===== */
+
+/* ===== BAGIAN NAUFAL: dasar, navbar, kartu, form, tombol, tabel, pesan ===== */
+
+/* Semua elemen memakai font yang sama */
+* {
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #eef5fb;
+    color: #1f2d3d;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Judul */
+h2 {
+    color: #1565c0;
+    font-size: 24px;
+    margin-top: 0;
+}
+
+h3 {
+    color: #1565c0;
+    font-size: 18px;
+}
+
+/* Link: dipakai di navbar dan pada tombol berbentuk link */
+a {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #1565c0;
+    padding: 14px 24px;
+}
+
+/* Pembungkus isi halaman */
+.container {
+    width: 90%;
+    max-width: 960px;
+    margin: 24px auto;
+}
+
+/* Kartu putih */
+.card {
+    background-color: #ffffff;
+    border: 1px solid #cfdceb;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* Kartu dengan lebar terbatas (halaman profil) */
+.sempit {
+    max-width: 520px;
+}
+
+/* Kotak login */
+.login-box {
+    width: 380px;
+    max-width: 90%;
+    margin: 80px auto;
+}
+
+/* Form */
+label {
+    color: #1565c0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 90%;
+    padding: 8px;
+    margin-top: 6px;
+    margin-bottom: 12px;
+    border: 1px solid #aab8c8;
+    border-radius: 5px;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+/* Tombol (dipakai pada <button> dan <a>) */
+.btn {
+    background-color: #1565c0;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 16px;
+    border: 1px solid #1565c0;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.btn-hapus {
+    background-color: #c62828;
+    border: 1px solid #c62828;
+}
+
+.btn-kecil {
+    font-size: 13px;
+    padding: 5px 10px;
+    margin-top: 0;
+}
+
+/* Tabel */
+table {
+    width: 100%;
+    margin-top: 10px;
+    background-color: #ffffff;
+    border: 1px solid #cfdceb;
+}
+
+th {
+    background-color: #1565c0;
+    color: white;
+    text-align: left;
+    font-size: 14px;
+    padding: 10px;
+    border: 1px solid #cfdceb;
+}
+
+td {
+    font-size: 14px;
+    padding: 8px;
+    border: 1px solid #cfdceb;
+}
+
+/* Pesan */
+.pesan-error {
+    background-color: #fdecea;
+    color: #b71c1c;
+    padding: 10px;
+    border: 1px solid #f5c2c0;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.pesan-sukses {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    padding: 10px;
+    border: 1px solid #b7dfb9;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.teks-error {
+    color: #b71c1c;
+    font-size: 14px;
+}
