@@ -1,101 +1,132 @@
 <?php
-require "cek_login.php";
-require "koneksi.php";
 
-// 1. Mengambil data transaksi beserta pelanggan dan petugas
-$sql = "SELECT
-            transaksi.*,
-            pelanggan.nama_pelanggan,
-            user.nama_lengkap
-        FROM transaksi
-        INNER JOIN pelanggan
-            ON transaksi.id_pelanggan = pelanggan.id_pelanggan
-        INNER JOIN user
-            ON transaksi.id_user = user.id_user
-        ORDER BY transaksi.id_transaksi DESC";
+require_once __DIR__ . "/cek_login.php";
+require_once __DIR__ . "/koneksi.php";
 
-$hasil = mysqli_query($koneksi, $sql);
+// Mengambil data transaksi beserta pelanggan dan petugas
+$query = mysqli_query(
+    $koneksi,
+    "SELECT
+        transaksi.id_transaksi,
+        transaksi.tanggal,
+        transaksi.total,
+        transaksi.status_pengerjaan,
+        pelanggan.nama_pelanggan,
+        user.nama_lengkap
+    FROM transaksi
+    JOIN pelanggan
+        ON transaksi.id_pelanggan = pelanggan.id_pelanggan
+    JOIN user
+        ON transaksi.id_user = user.id_user
+    ORDER BY transaksi.id_transaksi DESC"
+);
 
-if (!$hasil) {
-    die("Gagal mengambil data: " . mysqli_error($koneksi));
-}
+$halaman = "riwayat";
+
 ?>
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Riwayat Transaksi Laundry</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <h2>Riwayat Transaksi Laundry</h2>
+    <div class="container">
 
-    <a href="form_transaksi.php">Tambah Transaksi</a>
+        <h2>Riwayat Transaksi Laundry</h2>
 
-    <br><br>
+        <p>Berikut adalah daftar transaksi laundry yang telah dilakukan.</p>
 
-    <table border="1" cellpadding="8" cellspacing="0">
+        <a href="form_transaksi.php">+ Tambah Transaksi</a>
 
-        <tr>
-            <th>No</th>
-            <th>ID Transaksi</th>
-            <th>Tanggal</th>
-            <th>Pelanggan</th>
-            <th>Petugas</th>
-            <th>Total</th>
-            <th>Status</th>
-            <th>Aksi</th>
-        </tr>
+        <br><br>
 
-        <?php
-        $no = 1;
+        <table border="1" cellpadding="10" cellspacing="0" width="100%">
 
-        while ($baris = mysqli_fetch_assoc($hasil)) {
-        ?>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Tanggal</th>
+                    <th>Nama Pelanggan</th>
+                    <th>Petugas</th>
+                    <th>Total</th>
+                    <th>Status Pengerjaan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
 
-        <tr>
-            <td><?php echo $no++; ?></td>
+            <tbody>
 
-            <td>
-                <?php echo htmlspecialchars($baris['id_transaksi']); ?>
-            </td>
+                <?php
+                $no = 1;
 
-            <td>
-                <?php echo htmlspecialchars($baris['tanggal']); ?>
-            </td>
+                if (mysqli_num_rows($query) > 0) {
 
-            <td>
-                <?php echo htmlspecialchars($baris['nama_pelanggan']); ?>
-            </td>
+                    while ($data = mysqli_fetch_assoc($query)) {
+                ?>
 
-            <td>
-                <?php echo htmlspecialchars($baris['nama_lengkap']); ?>
-            </td>
+                        <tr>
 
-            <td>
-                Rp<?php echo number_format($baris['total'], 0, ',', '.'); ?>
-            </td>
+                            <td><?php echo $no++; ?></td>
 
-            <td>
-                <?php echo htmlspecialchars($baris['status_pengerjaan']); ?>
-            </td>
+                            <td>
+                                <?php echo htmlspecialchars($data['tanggal']); ?>
+                            </td>
 
-            <td>
-                <a href="detail_transaksi.php?id=<?php echo $baris['id_transaksi']; ?>">
-                    Detail
-                </a>
-            </td>
-        </tr>
+                            <td>
+                                <?php echo htmlspecialchars($data['nama_pelanggan']); ?>
+                            </td>
 
-        <?php } ?>
+                            <td>
+                                <?php echo htmlspecialchars($data['nama_lengkap']); ?>
+                            </td>
 
-    </table>
+                            <td>
+                                Rp <?php echo number_format($data['total'], 0, ',', '.'); ?>
+                            </td>
 
-    <br>
+                            <td>
+                                <?php echo htmlspecialchars($data['status_pengerjaan']); ?>
+                            </td>
 
-    <a href="dashboard.php">Kembali ke Dashboard</a>
+                            <td>
+                                <a href="detail_transaksi.php?id=<?php echo $data['id_transaksi']; ?>">
+                                    Detail
+                                </a>
+                            </td>
+
+                        </tr>
+
+                    <?php
+                    }
+
+                } else {
+                    ?>
+
+                    <tr>
+                        <td colspan="7" align="center">
+                            Belum ada transaksi.
+                        </td>
+                    </tr>
+
+                <?php } ?>
+
+            </tbody>
+
+        </table>
+
+        <br>
+
+        <a href="dashboard.php">Kembali ke Dashboard</a>
+
+    </div>
 
 </body>
 </html>
+
