@@ -55,3 +55,71 @@ if (tombolUbahPassword) {
         }
     });
 }
+
+// ===== BAGIAN KIKIT: PERHITUNGAN TRANSAKSI =====
+
+const formTransaksi = document.getElementById("form-transaksi");
+if (formTransaksi) {
+    // Fungsi menghitung subtotal dan total
+    function hitungTotal() {
+        const daftarBaris = document.querySelectorAll("#daftar-layanan tr");
+        let total = 0;
+        daftarBaris.forEach(function (baris) {
+            const pilihanLayanan = baris.querySelector(".layanan");
+            const inputJumlah = baris.querySelector(".jumlah");
+            const tampilanSubtotal = baris.querySelector(".subtotal");
+            const harga = Number(
+                pilihanLayanan.selectedOptions[0].dataset.harga || 0
+            );
+            const jumlah = Number(inputJumlah.value || 0);
+            const subtotal = harga * jumlah;
+            tampilanSubtotal.textContent = subtotal.toLocaleString("id-ID");
+            total += subtotal;
+        });
+        document.getElementById("total").textContent =
+            total.toLocaleString("id-ID");
+    }
+
+    // Menghitung ulang ketika layanan atau jumlah berubah
+    formTransaksi.addEventListener("change", hitungTotal);
+    formTransaksi.addEventListener("input", hitungTotal);
+
+    // Validasi sebelum transaksi dikirim
+    formTransaksi.addEventListener("submit", function (event) {
+        const daftarBaris = document.querySelectorAll("#daftar-layanan tr");
+        let adaLayanan = false;
+        let dataTidakLengkap = false;
+        daftarBaris.forEach(function (baris) {
+            const pilihanLayanan = baris.querySelector(".layanan").value;
+            const jumlah = baris.querySelector(".jumlah").value;
+
+            // Melewati baris yang kosong
+            if (pilihanLayanan === "" && jumlah === "") {
+                return;
+            }
+            // Memeriksa layanan dan jumlah
+            if (pilihanLayanan === "" || jumlah === "") {
+                dataTidakLengkap = true;
+                return;
+            }
+            if (Number(jumlah) <= 0 || !Number.isInteger(Number(jumlah))) {
+                dataTidakLengkap = true;
+                return;
+            }
+            adaLayanan = true;
+
+        });
+
+        if (!adaLayanan) {
+            alert("Pilih minimal satu layanan terlebih dahulu!");
+            event.preventDefault();
+
+        } else if (dataTidakLengkap) {
+            alert("Pastikan semua layanan dan jumlah sudah diisi dengan benar!");
+            event.preventDefault();
+        }
+
+    });
+    // Menghitung total saat halaman pertama kali dibuka
+    hitungTotal();
+}

@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . "/cek_login.php";
 require_once __DIR__ . "/koneksi.php";
@@ -147,22 +146,17 @@ if (empty($daftar_error)) {
     );
 
     if (mysqli_stmt_execute($stmt_transaksi)) {
-
         $id_transaksi = mysqli_insert_id($koneksi);
-
         mysqli_stmt_close($stmt_transaksi);
 
         // Menyimpan detail transaksi
         $berhasil = true;
-
         $query_detail = "INSERT INTO detail_transaksi
                          (id_transaksi, id_layanan, jumlah, subtotal)
                          VALUES (?, ?, ?, ?)";
-
         $stmt_detail = mysqli_prepare($koneksi, $query_detail);
 
         if ($stmt_detail) {
-
             for ($i = 0; $i < count($daftar_detail); $i++) {
 
                 $id_layanan = $daftar_detail[$i]['id_layanan'];
@@ -189,7 +183,6 @@ if (empty($daftar_error)) {
         } else {
             $berhasil = false;
         }
-
         if ($berhasil) {
             header("Location: detail_transaksi.php?id=" . $id_transaksi);
             exit;
@@ -208,7 +201,6 @@ if (empty($daftar_error)) {
     foreach ($daftar_error as $error) {
         echo htmlspecialchars($error) . "<br>";
     }
-
     echo '<a href="form_transaksi.php">Kembali ke Form</a>';
 }
 ?>

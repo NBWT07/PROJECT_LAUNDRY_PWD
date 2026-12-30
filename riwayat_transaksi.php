@@ -1,5 +1,4 @@
 <?php
-
 require_once __DIR__ . "/cek_login.php";
 require_once __DIR__ . "/koneksi.php";
 
@@ -27,28 +26,19 @@ $halaman = "riwayat";
 
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Riwayat Transaksi Laundry</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
     <div class="container">
-
         <h2>Riwayat Transaksi Laundry</h2>
-
         <p>Berikut adalah daftar transaksi laundry yang telah dilakukan.</p>
-
         <a href="form_transaksi.php">+ Tambah Transaksi</a>
-
         <br><br>
-
         <table border="1" cellpadding="10" cellspacing="0" width="100%">
-
             <thead>
                 <tr>
                     <th>No</th>
@@ -60,73 +50,51 @@ $halaman = "riwayat";
                     <th>Aksi</th>
                 </tr>
             </thead>
-
             <tbody>
-
                 <?php
                 $no = 1;
-
                 if (mysqli_num_rows($query) > 0) {
 
                     while ($data = mysqli_fetch_assoc($query)) {
                 ?>
-
                         <tr>
-
                             <td><?php echo $no++; ?></td>
-
                             <td>
                                 <?php echo htmlspecialchars($data['tanggal']); ?>
                             </td>
-
                             <td>
                                 <?php echo htmlspecialchars($data['nama_pelanggan']); ?>
                             </td>
-
                             <td>
                                 <?php echo htmlspecialchars($data['nama_lengkap']); ?>
                             </td>
-
                             <td>
                                 Rp <?php echo number_format($data['total'], 0, ',', '.'); ?>
                             </td>
-
                             <td>
                                 <?php echo htmlspecialchars($data['status_pengerjaan']); ?>
                             </td>
-
                             <td>
                                 <a href="detail_transaksi.php?id=<?php echo $data['id_transaksi']; ?>">
                                     Detail
                                 </a>
                             </td>
-
                         </tr>
-
                     <?php
                     }
-
                 } else {
                     ?>
-
                     <tr>
                         <td colspan="7" align="center">
                             Belum ada transaksi.
                         </td>
                     </tr>
-
                 <?php } ?>
-
             </tbody>
-
         </table>
-
         <br>
-
         <a href="dashboard.php">Kembali ke Dashboard</a>
-
     </div>
-
 </body>
 </html>
 
