@@ -154,3 +154,28 @@ td {
     color: #b71c1c;
     font-size: 14px;
 }
+
+/* ============================= */
+/* CSS TRANSAKSI KIKIT */
+/* ============================= */
+
+.total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: bold;
+}
+.total-box span {
+    color: #333;
+}
+#total {
+    color: #198754;
+    font-size: 20px;
+    font-weight: bold;
+}
