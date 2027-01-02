@@ -24,7 +24,7 @@ $halaman = "pelanggan";
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <?php include "navbar.php"; ?>
+  
 
     <div class="container">
         <div class="card">
