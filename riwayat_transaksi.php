@@ -74,11 +74,36 @@ $halaman = "riwayat";
                             <td>
                                 <?php echo htmlspecialchars($data['status_pengerjaan']); ?>
                             </td>
-                            <td>
-                                <a href="detail_transaksi.php?id=<?php echo $data['id_transaksi']; ?>">
-                                    Detail
-                                </a>
-                            </td>
+                        <td>
+    
+    <!-- Tombol Detail -->
+<a href="detail_transaksi.php?id=<?php echo $data['id_transaksi']; ?>"
+   style="
+       display: inline-block;
+       color: black !important;
+       background-color: #efefef;
+       border: 1px solid #767676;
+       border-radius: 2px;
+       padding: 2px 8px;
+       text-decoration: none;
+       margin-right: 5px;
+   ">
+    Detail
+</a>
+    <!-- Tombol Hapus -->
+    <form action="hapus_transaksi.php" method="POST"
+          onsubmit="return confirm('Yakin ingin menghapus transaksi ini?');"
+          style="display: inline;">
+
+        <input type="hidden" name="id"
+               value="<?php echo $data['id_transaksi']; ?>">
+
+        <button type="submit" name="hapus">
+            Hapus
+        </button>
+    </form>
+</td>
+
                         </tr>
                     <?php
                     }
