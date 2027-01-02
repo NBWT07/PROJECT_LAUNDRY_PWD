@@ -34,8 +34,7 @@ $halaman = "pelanggan";
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <?php include "navbar.php"; ?>
-
+    
     <div class="container container-sempit">
         <div class="card">
             <div class="page-header">
