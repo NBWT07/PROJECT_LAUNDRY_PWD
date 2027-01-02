@@ -36,7 +36,7 @@ mysqli_stmt_close($stmt);
         <a href="status_pengerjaan.php">Status</a>
         <a href="riwayat_transaksi.php">Riwayat</a>
         <a href="profil.php">Profil</a>
-        <a href="logout.php">Logout (<?php echo htmlspecialchars($_SESSION['nama_lengkap']); ?>)</a>
+        <a href="logout.php">Logout</a>
     </div>
 
     <div class="container">
@@ -47,40 +47,38 @@ mysqli_stmt_close($stmt);
             <div class="pesan-error"><?php echo htmlspecialchars($pesan_error); ?></div>
         <?php } ?>
 
-        <div>
-            <div class="card setengah">
-                <h2>Ubah Data Profil</h2>
-                <form action="proses_profil.php" method="post">
-                    <label for="nama_lengkap">Nama Lengkap</label>
-                    <input type="text" id="nama_lengkap" name="nama_lengkap" maxlength="100" value="<?php echo htmlspecialchars($data['nama_lengkap']); ?>">
+        <div class="card sempit">
+            <h2>Ubah Data Profil</h2>
+            <form action="proses_profil.php" method="post">
+                <label for="nama_lengkap">Nama Lengkap</label><br>
+                <input type="text" id="nama_lengkap" name="nama_lengkap" maxlength="100" value="<?php echo htmlspecialchars($data['nama_lengkap']); ?>"><br>
 
-                    <label for="username">Username</label>
-                    <input type="text" id="username" name="username" maxlength="50" value="<?php echo htmlspecialchars($data['username']); ?>">
+                <label for="username">Username</label><br>
+                <input type="text" id="username" name="username" maxlength="50" value="<?php echo htmlspecialchars($data['username']); ?>"><br>
 
-                    <p id="pesan_profil" class="teks-error"></p>
-                    <button type="submit" name="simpan_profil" id="tombol_simpan_profil" class="btn">Simpan Profil</button>
-                </form>
-            </div>
+                <p id="pesan_profil" class="teks-error"></p>
+                <button type="submit" name="simpan_profil" id="tombol_simpan_profil" class="btn">Simpan Profil</button>
+            </form>
+        </div>
 
-            <div class="card setengah">
-                <h2>Ubah Password</h2>
-                <form action="proses_profil.php" method="post">
-                    <label for="password_lama">Password Lama</label>
-                    <input type="password" id="password_lama" name="password_lama" maxlength="100">
+        <div class="card sempit">
+            <h2>Ubah Password</h2>
+            <form action="proses_profil.php" method="post">
+                <label for="password_lama">Password Lama</label><br>
+                <input type="password" id="password_lama" name="password_lama" maxlength="100"><br>
 
-                    <label for="password_baru">Password Baru</label>
-                    <input type="password" id="password_baru" name="password_baru" maxlength="100">
+                <label for="password_baru">Password Baru</label><br>
+                <input type="password" id="password_baru" name="password_baru" maxlength="100"><br>
 
-                    <label for="konfirmasi_password">Konfirmasi Password Baru</label>
-                    <input type="password" id="konfirmasi_password" name="konfirmasi_password" maxlength="100">
+                <label for="konfirmasi_password">Konfirmasi Password Baru</label><br>
+                <input type="password" id="konfirmasi_password" name="konfirmasi_password" maxlength="100"><br>
 
-                    <p id="pesan_password" class="teks-error"></p>
-                    <button type="submit" name="ubah_password" id="tombol_ubah_password" class="btn">Perbarui Password</button>
-                </form>
-            </div>
+                <p id="pesan_password" class="teks-error"></p>
+                <button type="submit" name="ubah_password" id="tombol_ubah_password" class="btn">Perbarui Password</button>
+            </form>
         </div>
     </div>
 
     <script src="js/script.js"></script>
 </body>
-</html>
+</html>  

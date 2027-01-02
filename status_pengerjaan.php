@@ -27,7 +27,7 @@ $hasil = mysqli_query($koneksi, $query);
         <a href="status_pengerjaan.php">Status</a>
         <a href="riwayat_transaksi.php">Riwayat</a>
         <a href="profil.php">Profil</a>
-        <a href="logout.php">Logout (<?php echo htmlspecialchars($_SESSION['nama_lengkap']); ?>)</a>
+        <a href="logout.php">Logout</a>
     </div>
 
     <div class="container">
