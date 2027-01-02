@@ -30,32 +30,54 @@ $halaman = "layanan";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Form Pelanggan</title>
-
+    <title><?php echo $judul; ?> - Sistem Informasi Laundry</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Form Layanan</h1>
-    <button><a href="data.php">Lihat Data Layanan</a></button>
+  
 
-    <?php if ($status === 'success') { ?>
-        <p class= "sukses">Data berhasil disimpan ke database.</p>
-    <?php } ?>
+    <div class="container container-sempit">
+        <div class="card">
+            <div class="page-header">
+                <div>
+                    <h2 class="page-title"><?php echo $judul; ?></h2>
+                    <p class="page-subtitle">Tentukan nama layanan, tarif harga, dan satuan ukur.</p>
+                </div>
+            </div>
 
-    <form action="proses_layanan.php" method="POST">
+            <div id="pesan-validasi" class="pesan-error" style="display: none;"></div>
 
-        <label for="id_layanan">id_layanan:</label>
-            <input type="text" name="id_layanan" id="id_layanan">
+            <form action="proses_layanan.php" method="POST" onsubmit="return validasiLayanan()">
+                <input type="hidden" name="id_layanan" value="<?php echo htmlspecialchars($id, ENT_QUOTES, 'UTF-8'); ?>">
 
-        <label for="nama_layanan">Nama Layanan:</label>
-            <input type="text" name="nama_layanan" id="nama_layanan">
-        
-        <label for="harga">Harga :</label>
-            <input type="text" name="harga" id="harga">
+                <div class="form-group">
+                    <label for="nama_layanan">Nama Layanan</label>
+                    <input type="text" id="nama_layanan" name="nama_layanan" value="<?php echo htmlspecialchars($nama, ENT_QUOTES, 'UTF-8'); ?>" placeholder="Contoh: Cuci Setrika">
+                </div>
 
-        <label for="satuan">Satuan :</label>
-            <textarea name="satuan" id="satuan" rows="4"></textarea>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="harga">Harga (Rp)</label>
+                        <input type="text" id="harga" name="harga" value="<?php echo htmlspecialchars($harga, ENT_QUOTES, 'UTF-8'); ?>" placeholder="Contoh: 10000">
+                    </div>
 
-            <button type="submit">Simpan Data</button>
-    </form>
+                    <div class="form-group">
+                        <label for="satuan">Satuan</label>
+                        <select id="satuan" name="satuan">
+                            <option value="kg" <?php if ($satuan == 'kg') echo 'selected'; ?>>kg</option>
+                            <option value="pcs" <?php if ($satuan == 'pcs') echo 'selected'; ?>>pcs</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" name="simpan" class="btn">Simpan Layanan</button>
+                    <a href="data_layanan.php" class="btn btn-sekunder">Batal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
 </body>
 </html>
